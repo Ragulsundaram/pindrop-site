@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PinDrop: pin changes on any page</title>
+  <meta name="description" content="A Chrome extension. Click an element on any page, write what should change, and copy a prompt your coding agent can act on.">
+  <link rel="canonical" href="https://ragulsundaram.github.io/pindrop-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ragulsundaram.github.io/pindrop-site/">
+  <meta property="og:title" content="PinDrop: pin changes on any page">
+  <meta property="og:description" content="Click an element, write what should change, copy a prompt your coding agent can act on.">
+  <meta property="og:image" content="https://ragulsundaram.github.io/pindrop-site/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.png">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">PinDrop</a>
+    <nav class="nav-links" aria-label="Main"><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
+    <a class="btn solid sm" href="https://chromewebstore.google.com/detail/pindrop/dhmndgiaonliifmmhoebhehdhpebjagk" target="_blank" rel="noopener">Get PinDrop</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><i></i>Chrome extension</div>
+      <h1><span class="pinned">Pin</span> changes on any page.</h1>
+      <p class="lede">Click an element, write what should change, and copy a prompt your coding agent can act on.</p>
+      <div class="cta-row">
+        <a class="btn solid" href="https://chromewebstore.google.com/detail/pindrop/dhmndgiaonliifmmhoebhehdhpebjagk" target="_blank" rel="noopener"><img src="chrome.svg" alt="">Add to Chrome</a>
+        <a class="btn" href="#demo">Try it below</a>
+      </div>
+      <p class="fine">No account. Your pins stay in your browser.</p>
+
+      <div class="stage" id="demo">
+        <div class="demo-badge"><i></i>Click anything on the page to pin it</div>
+        <div class="browser">
+          <div class="bw-top" aria-hidden="true">
+            <div class="bw-dots"><i></i><i></i><i></i></div>
+            <div class="bw-tab on"><span class="fav halden"></span>Arc desk lamp · Halden<span class="x">×</span></div>
+            <div class="bw-tab"><span class="fav docs"></span>Docs</div>
+            <span class="bw-plus">+</span>
+          </div>
+          <div class="bw-bar">
+            <span class="bw-nav" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></span>
+            <div class="bw-url" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>halden.example<em>/lamps/arc</em></span></div>
+            <button class="bw-ext on" id="pd-ext" type="button" aria-label="Toggle PinDrop"><img src="icon.png" alt=""></button>
+            <span class="bw-avatar" aria-hidden="true">H</span>
+          </div>
+          <div class="view" id="demo-view">
+            <div class="shop" id="demo-shop">
+              <header class="shop-nav" data-c="SiteHeader">
+                <span class="shop-logo" data-pin><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V3h3.4v5.4h7.2V3H17v14h-3.4v-5.6H6.4V17z" fill="currentColor"/></svg>Halden</span>
+                <div class="shop-menu"><span>Lamps</span><span>Shelves</span><span>Journal</span></div>
+                <button class="cart-button" type="button" data-pin>Cart<b>2</b></button>
+              </header>
+              <section class="product">
+                <div class="gallery" data-c="ProductGallery">
+                  <div class="gallery-main" data-pin aria-label="Product photo">
+                    <svg class="lamp" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                      <defs><radialGradient id="glow" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff3cf" stop-opacity=".95"/><stop offset="1" stop-color="#ffe6a6" stop-opacity="0"/></radialGradient>
+                      <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>
+                      <circle cx="238" cy="150" r="118" fill="var(--sun)"/>
+                      <path d="M0 322h400v78H0z" fill="var(--desk)"/><path d="M0 322h400v3H0z" fill="#000" opacity=".08"/>
+                      <path d="M214 172l-92 152h216l-60-152z" fill="url(#glow)"/>
+                      <ellipse cx="230" cy="332" rx="108" ry="11" fill="#ffe9b0" opacity=".75"/>
+                      <ellipse cx="128" cy="341" rx="66" ry="8" fill="#000" opacity=".16"/>
+                      <g fill="none" stroke="var(--finish)" stroke-width="8" stroke-linecap="round"><path d="M124 330V178c0-92 122-100 122-28"/></g>
+                      <path d="M121 326V178c0-88 116-98 122-36" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+                      <path d="M70 336c0-9 24-13 54-13s54 4 54 13v3H70z" fill="var(--finish)"/><path d="M70 336c0-9 24-13 54-13s54 4 54 13v3H70z" fill="url(#metal)"/>
+                      <path d="M190 178c2-36 26-54 56-54s54 18 56 54z" fill="var(--finish)"/><path d="M190 178c2-36 26-54 56-54s54 18 56 54z" fill="url(#metal)"/>
+                      <ellipse cx="246" cy="178" rx="56" ry="7" fill="#fff6dc"/>
+                      <g><rect x="256" y="318" width="96" height="14" rx="2" fill="#3f6b62"/><rect x="262" y="306" width="84" height="12" rx="2" fill="#d9674a"/><rect x="262" y="309" width="10" height="6" fill="#fff" opacity=".45"/><path d="M282 284h34v16a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6z" fill="#f7f4ec"/><path d="M316 288c12-1 12 13 0 12" fill="none" stroke="#f7f4ec" stroke-width="4"/></g>
+                    </svg>
+                    <span class="gallery-tag">New finish</span>
+                  </div>
+                  <div class="gallery-thumbs" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i></div>
+                </div>
+                <div class="product-info" data-c="ProductInfo">
+                  <span class="product-crumb">Lamps / Desk</span>
+                  <h3 class="product-title" data-pin>Arc desk lamp</h3>
+                  <p class="product-price" data-pin data-c="Price">$148</p>
+                  <p class="product-copy" data-pin>A steel arm, a warm light, and one dial. Bright enough to draw by, dim enough to think by.</p>
+                  <div class="finish" data-c="FinishPicker"><span class="finish-label">Finish</span><div class="finish-row"><button type="button" class="swatch pine on" aria-label="Pine finish" data-finish="#2f5d50"></button><button type="button" class="swatch clay" aria-label="Clay finish" data-finish="#b9553a"></button><button type="button" class="swatch ink" aria-label="Ink finish" data-finish="#33394a"></button></div></div>
+                  <button class="add-to-cart" type="button" data-pin data-c="AddToCart">Add to cart</button>
+                  <ul class="product-notes" data-pin aria-label="Delivery notes"><li>Ships in two days</li><li>Returns within 30 days</li></ul>
+                </div>
+              </section>
+            </div>
+            <div class="pd" id="pd">
+              <div class="pd-hl" hidden></div><div class="pd-tag" hidden></div>
+              <div id="pd-pins"></div>
+              <div class="pd-panel" id="pd-panel" hidden></div>
+              <div class="pd-bar" id="pd-bar" role="toolbar" aria-label="PinDrop"></div>
+              <button class="pd-min" id="pd-min" type="button" aria-label="Expand PinDrop" hidden></button>
+            </div>
+          </div>
+        </div>
+        <div class="prompt" id="prompt">
+          <div class="prompt-top"><span>What you copy</span><button type="button" id="prompt-copy">Copy</button></div>
+          <pre id="prompt-out"></pre>
+          <button type="button" class="prompt-more" id="prompt-more" aria-expanded="false" aria-controls="prompt-out" hidden>Show all</button>
+        </div>
+        <p class="sr" id="demo-live" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker">What goes in the prompt</div><h2>Enough for the agent to find it</h2></div>
+      <div class="bento">
+        <article class="feat big">
+          <h3>Points to the exact element</h3>
+          <p>PinDrop uses an id or test id when there is one, then a stable class name, then the path to the element.</p>
+          <div class="viz v-find" aria-hidden="true">
+            <div class="vf-page"><b class="sk"></b><b class="sk s"></b><div class="vf-row"><span><b class="sk"></b><b class="sk"></b></span><span class="hit"><em>button.add-to-cart</em>Add to cart</span><span><b class="sk"></b><b class="sk"></b></span></div></div>
+            <div class="vf-code"><div><u>Selector</u><code>button.add-to-cart</code></div><div><u>DOM Path</u><code>section.product &gt; div.product-info &gt; button.add-to-cart</code></div><div><u>Text</u><code>"Add to cart"</code></div></div>
+          </div>
+        </article>
+        <article class="feat">
+          <h3>Names the component</h3>
+          <p>On React and Vue pages it looks up the component name, so your agent has something to search for.</p>
+          <div class="viz v-comp" aria-hidden="true"><span>&lt;SiteHeader&gt;</span><span>&lt;ProductInfo&gt;</span><span class="on">&lt;AddToCart&gt;</span><span>&lt;Price&gt;</span></div>
+        </article>
+        <article class="feat">
+          <h3>Lets you pick the detail</h3>
+          <p>Four levels, from a few lines to every captured style.</p>
+          <div class="viz v-detail" aria-hidden="true"><div><i style="height:22%"></i>Compact</div><div class="on"><i style="height:45%"></i>Standard</div><div><i style="height:70%"></i>Detailed</div><div><i style="height:100%"></i>Forensic</div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker">How it works</div><h2>Point, write, paste</h2></div>
+      <ol class="steps">
+        <li class="step"><div class="n">Step 1</div>
+          <div class="step-art" aria-hidden="true">
+            <div class="a-win" style="left:-30px;right:28px;top:32px;height:230px"><div class="a-bar"><span class="a-url"></span><span class="a-ico ring"><img src="icon.png" alt=""></span></div></div>
+            <div class="mini-bar" style="right:44px;top:128px"><span class="on"><svg class="i" viewBox="0 0 24 24"><path d="M5 3l6 16 2.2-6.2L19 11z"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></span></div>
+            <svg class="mcur" style="right:40px;top:66px" viewBox="0 0 16 20"><path d="M1.5 1.5v15l4-3.8 2.7 6 2.6-1.1-2.6-5.9h5.6z"/></svg>
+          </div>
+          <div class="step-txt"><h3>Open the bar</h3><p>Click the PinDrop icon, or press <kbd>⌘ ⇧ E</kbd> on Mac and <kbd>Ctrl ⇧ E</kbd> on Windows.</p></div></li>
+        <li class="step"><div class="n">Step 2</div>
+          <div class="step-art" aria-hidden="true">
+            <div class="a-box" style="left:28px;top:46px;width:150px;height:52px">Add to cart<span class="pd-pin" style="left:100%;top:4px">1</span></div>
+            <div class="mini-pop" style="right:28px;top:92px"><b>button.add-to-cart</b><p>Make this full width on phones</p><span>Add</span></div>
+          </div>
+          <div class="step-txt"><h3>Click and write</h3><p>Each click drops a numbered pin. Type the change and press <kbd>Enter</kbd>.</p></div></li>
+        <li class="step"><div class="n">Step 3</div>
+          <div class="step-art" aria-hidden="true">
+            <div class="mini-term" style="left:28px;right:-30px;top:36px"><div><i></i><i></i><i></i></div><code><b># UI Change Request (1 element)</b><br>- Change: Make this full width<br>- Component: &lt;AddToCart&gt;<br>- Selector: `button.add-to-cart`</code></div>
+            <span class="mini-keys"><kbd>⌘</kbd><kbd>V</kbd></span>
+          </div>
+          <div class="step-txt"><h3>Copy and paste</h3><p>One prompt holds every pin. Paste it into Claude Code, Cursor or another coding agent.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker">Questions</div><h2>Before you add it</h2></div>
+      <div class="faq-list">
+        <details><summary>Does it send my pages anywhere?</summary><div class="answer"><p>No. PinDrop has no server and makes no network requests. The prompt goes to your clipboard, and you decide where to paste it. It includes the page address and the text of the elements you pinned.</p></div></details>
+        <details><summary>Why does it ask for access to all sites?</summary><div class="answer"><p>So you can pin elements on any page. It stays idle until you open the bar. The <a href="privacy.html">privacy page</a> lists each permission.</p></div></details>
+        <details><summary>Do my pins survive a reload?</summary><div class="answer"><p>Yes. They are saved in your browser. Open the bar again on that page and they come back. The bin button clears them.</p></div></details>
+        <details><summary>Does it need React or Vue?</summary><div class="answer"><p>No. It works on any normal web page. Component names are an extra, and they are a best guess. Live sites often shorten them.</p></div></details>
+        <details><summary>What does it cost?</summary><div class="answer"><p>Nothing. There is no paid plan and no account.</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="row"><a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">PinDrop</a><span>© 2026 Ragul Sundaram</span>
+      <nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="mailto:ragulsundaram15@gmail.com">Contact</a></nav></div>
+    <div class="row"><strong>More by Ragul</strong>
+      <nav aria-label="More by Ragul"><a href="https://ragulsundaram.github.io/mute-ai-site/">Mute AI</a><a href="https://divpic.in">DivPic</a><a href="https://ragulsundaram.github.io/agent-logbook-site/">Agent Logbook</a><a href="https://memestamil.in">MemesTamil</a></nav></div>
+  </div>
+</footer>
+<script src="selector.js"></script>
+<script src="demo.js"></script>
+<script src="faq.js"></script>
+</body>
+</html>
