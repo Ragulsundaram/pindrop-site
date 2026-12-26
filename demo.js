@@ -211,11 +211,7 @@
     if (pop) { // like the extension: a click outside saves the note, or shakes if it is empty
       e.preventDefault(); commit(); return;
     }
-    if (!picking) {
-      const s = e.target.closest('[data-finish]');
-      if (s) { shop.style.setProperty('--finish', s.dataset.finish); shop.querySelectorAll('.swatch').forEach((x) => x.classList.toggle('on', x === s)); }
-      return;
-    }
+    if (!picking) return;
     if (e.target === shop) return;
     const byKey = e.detail === 0, r = e.target.getBoundingClientRect();
     pick(e.target, byKey ? .5 : (e.clientX - r.left) / r.width, byKey ? .5 : (e.clientY - r.top) / r.height);
@@ -228,7 +224,7 @@
   function buildMarkdown() {
     const lvl = RANK[detail], L = [];
     L.push(`# UI Change Request (${pins.length} element${pins.length === 1 ? '' : 's'})`);
-    L.push('Page: https://halden.example/lamps/arc');
+    L.push('Page: https://halden.example/orders');
     L.push(`Captured: ${new Date().toISOString()} · Detail: ${detail}`, '');
     pins.forEach((a, i) => {
       const f = a.info, c = f.context;
@@ -323,9 +319,9 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const you = stage.querySelector('.cursor.you');
   const NOTES = [
-    ['.product-title', .99, .14, 'Use the serif from the journal pages'],
-    ['.add-to-cart', .95, .34, 'Make this full width and show the price'],
-    ['.gallery-tag', .94, .3, 'Say which finish this is'],
+    ['.new-order', .95, .3, 'Open this in a side panel, not a new page'],
+    ['.badge.late', .9, .3, 'Make late orders stand out more'],
+    ['.revenue .stat-trend', .97, .2, 'Compare with last month instead'],
   ];
   function reset() {
     closePop(); showPanel(null); highlight(null);
