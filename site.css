@@ -329,6 +329,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items:
 footer.site .brand { color: var(--ink); }
 footer.site nav { display: flex; gap: 24px; margin-left: auto; flex-wrap: wrap; }
 footer.site a { text-decoration: none; }
+footer.site span a { text-decoration: underline; text-underline-offset: 3px; }
 footer.site nav a:hover { color: var(--ink); }
 
 footer.site .more { margin-top: 28px; padding-top: 24px; position: relative; }
